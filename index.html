@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d13">
+  <meta name="description" content="Forge Remote — управляйте AI-агентами на Mac с телефона.">
+  <title>Forge Remote — ваш Mac всегда рядом</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b0d13; color: #f5f5f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% 4%, #28234b 0, transparent 48%), #0b0d13; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: auto; padding: 28px 28px 64px; }
+    header { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
+    header img { width: 38px; height: 38px; border-radius: 10px; }
+    main { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 64px; min-height: 620px; padding: 70px 0; }
+    .eyebrow { color: #a7a5ff; font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 18px 0 22px; font-size: clamp(42px, 6vw, 72px); letter-spacing: -.055em; line-height: 1.04; }
+    .lead { max-width: 550px; color: #b7b9c9; font-size: 19px; line-height: 1.65; }
+    .button { display: inline-flex; gap: 10px; align-items: center; margin-top: 22px; padding: 16px 22px; border-radius: 13px; background: #e9e8ff; color: #171425; font-weight: 750; text-decoration: none; }
+    .button:hover { background: white; }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #9a92ff; outline-offset: 4px; }
+    .hint { margin-top: 14px; color: #999cad; font-size: 13px; line-height: 1.6; }
+    .visual { padding: 32px; border: 1px solid #ffffff1a; border-radius: 30px; background: linear-gradient(145deg, #24243a, #11131e 75%); box-shadow: 0 32px 90px #0007; text-align: center; }
+    .visual img { display: block; width: min(220px, 75%); height: auto; margin: 22px auto 30px; border-radius: 24%; }
+    .visual strong { display: block; font-size: 21px; }
+    .visual p { margin: 10px 0 4px; color: #a4a7b9; line-height: 1.5; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { border-top: 1px solid #ffffff26; padding-top: 20px; }
+    .feature h2 { font-size: 16px; margin: 0 0 9px; }
+    .feature p { color: #a4a7b9; font-size: 14px; line-height: 1.6; margin: 0; }
+    footer { margin-top: 70px; color: #858899; font-size: 13px; }
+    @media (max-width: 700px) { main { grid-template-columns: 1fr; gap: 42px; min-height: 0; padding: 80px 0 55px; } .visual { max-width: 400px; } .features { grid-template-columns: 1fr; gap: 26px; } .wrap { padding: 24px 22px 48px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><img src="icon.png" alt=""><span>Forge Remote</span></header>
+    <main>
+      <section>
+        <div class="eyebrow">Ваш рабочий процесс, где бы вы ни были</div>
+        <h1>Ваш Mac.<br>Под рукой.</h1>
+        <p class="lead">Управляйте AI-агентами и проектами на Mac прямо с телефона. Следите за задачами, общайтесь и оставайтесь в процессе.</p>
+        <a class="button" href="https://github.com/George2216/forge-remote-downloads/releases/latest/download/ForgeRemote-mac.zip">Скачать для macOS <span aria-hidden="true">↓</span></a>
+        <p class="hint">Последняя опубликованная версия · macOS 14 или новее · Apple Silicon<br>Распакуйте ZIP и переместите приложение в «Программы».</p>
+      </section>
+      <aside class="visual" aria-label="Forge Remote для Mac">
+        <img src="icon.png" alt="Иконка Forge Remote">
+        <strong>Forge Remote</strong>
+        <p>Ваши проекты и агенты<br>всегда на связи.</p>
+      </aside>
+    </main>
+    <div class="features">
+      <section class="feature"><h2>Работайте с телефона</h2><p>Отправляйте задачи и следите за ответами, не находясь за компьютером.</p></section>
+      <section class="feature"><h2>Ваши проекты на Mac</h2><p>Управляйте проектами и подтверждайте действия агентов удалённо.</p></section>
+      <section class="feature"><h2>Начните с подключения</h2><p>Запустите приложение на Mac и привяжите телефон с помощью QR-кода.</p></section>
+    </div>
+    <footer>Forge Remote · <a href="https://github.com/George2216/forge-remote-downloads/releases/latest">Последний релиз</a></footer>
+  </div>
+</body>
+</html>
