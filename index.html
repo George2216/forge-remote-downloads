@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d13">
-  <meta name="description" content="Forge Remote — управляйте AI-агентами на Mac с телефона.">
-  <title>Forge Remote — ваш Mac всегда рядом</title>
+  <meta name="description" content="Develop mobile apps remotely: manage AI agents, build apps, and interact with simulators on your Mac from your phone.">
+  <title>Forge Remote — mobile development from anywhere</title>
   <link rel="icon" href="icon.png">
   <style>
     :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b0d13; color: #f5f5f8; }
@@ -41,26 +41,27 @@
     <header><img src="icon.png" alt=""><span>Forge Remote</span></header>
     <main>
       <section>
-        <div class="eyebrow">Ваш рабочий процесс, где бы вы ни были</div>
-        <h1>Ваш Mac.<br>Под рукой.</h1>
-        <p class="lead">Управляйте AI-агентами и проектами на Mac прямо с телефона. Следите за задачами, общайтесь и оставайтесь в процессе.</p>
-        <a class="button" id="download" aria-disabled="true">Проверяем доступность…</a>
+        <div class="eyebrow">Mobile development from anywhere</div>
+        <h1>Your Mac.<br>Within reach.</h1>
+        <p class="lead">Build mobile apps from your phone. Work with AI agents on your Mac, run your projects, and access simulators remotely.</p>
+        <a class="button" id="download" aria-disabled="true">Checking availability…</a>
         <p class="hint" id="download-status" role="status"></p>
-        <noscript><p class="hint">Для загрузки откройте <a href="https://github.com/George2216/forge-remote-downloads/releases">страницу релизов</a>.</p></noscript>
-        <p class="hint">Последняя опубликованная версия · macOS 14 или новее · Apple Silicon<br>Распакуйте ZIP и переместите приложение в «Программы».</p>
+        <noscript><p class="hint">Visit the <a href="https://github.com/George2216/forge-remote-downloads/releases">releases page</a> to download.</p></noscript>
+        <p class="hint">Latest published release · macOS 14 or later · Apple Silicon<br>Unzip and move the app to Applications.</p>
       </section>
-      <aside class="visual" aria-label="Forge Remote для Mac">
-        <img src="icon.png" alt="Иконка Forge Remote">
+      <aside class="visual" aria-label="Forge Remote for Mac">
+        <img src="icon.png" alt="Forge Remote icon">
         <strong>Forge Remote</strong>
-        <p>Ваши проекты и агенты<br>всегда на связи.</p>
+        <p>Your mobile development workspace,<br>wherever you are.</p>
       </aside>
     </main>
     <div class="features">
-      <section class="feature"><h2>Работайте с телефона</h2><p>Отправляйте задачи и следите за ответами, не находясь за компьютером.</p></section>
-      <section class="feature"><h2>Ваши проекты на Mac</h2><p>Управляйте проектами и подтверждайте действия агентов удалённо.</p></section>
-      <section class="feature"><h2>Начните с подключения</h2><p>Запустите приложение на Mac и привяжите телефон с помощью QR-кода.</p></section>
+      <section class="feature"><h2>Build and run</h2><p>Build iOS and Android projects on your Mac and run them on simulators, emulators, or supported connected devices.</p></section>
+      <section class="feature"><h2>Access simulators remotely</h2><p>View and interact with your Mac's simulators and emulators from your phone, wherever you are.</p></section>
+      <section class="feature"><h2>Work with AI agents</h2><p>Send tasks, follow conversations, and approve agent actions without sitting at your Mac.</p></section>
     </div>
-    <footer>Forge Remote · <a href="https://github.com/George2216/forge-remote-downloads/releases/latest">Последний релиз</a></footer>
+    <p class="hint">Development tools and device signing may be required. Run Forge Remote on your Mac and pair your phone using a QR code.</p>
+    <footer>Forge Remote · <a href="https://github.com/George2216/forge-remote-downloads/releases/latest">Latest release</a></footer>
   </div>
   <script>
     const download = document.getElementById('download');
@@ -69,25 +70,25 @@
       try {
         const response = await fetch('https://api.github.com/repos/George2216/forge-remote-downloads/releases/latest');
         if (response.status === 404) {
-          download.textContent = 'Скоро для macOS';
-          status.textContent = 'Первая версия ещё готовится к публикации.';
+          download.textContent = 'Coming soon for macOS';
+          status.textContent = 'The first release is not available yet.';
           return;
         }
         if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
         const release = await response.json();
         if (!release.assets?.some(asset => asset.name === 'ForgeRemote-mac.zip' && asset.state === 'uploaded')) {
-          download.textContent = 'Загрузка пока недоступна';
-          status.textContent = 'В последнем релизе пока нет ZIP для Mac.';
+          download.textContent = 'Download unavailable';
+          status.textContent = 'The latest release does not have a Mac ZIP yet.';
           return;
         }
         download.href = 'https://github.com/George2216/forge-remote-downloads/releases/latest/download/ForgeRemote-mac.zip';
         download.removeAttribute('aria-disabled');
-        download.textContent = 'Скачать для macOS ↓';
-        status.textContent = `Последний релиз: ${release.tag_name}`;
+        download.textContent = 'Download for macOS ↓';
+        status.textContent = `Latest release: ${release.tag_name}`;
       } catch (error) {
         console.error('Cannot check the latest release:', error);
-        download.textContent = 'Не удалось проверить загрузку';
-        status.textContent = 'Попробуйте позже или откройте страницу релизов внизу.';
+        download.textContent = 'Unable to check download';
+        status.textContent = 'Try again later or visit the releases page below.';
       }
     }
     checkRelease();
