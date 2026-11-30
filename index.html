@@ -21,6 +21,7 @@
     .lead { max-width: 550px; color: #b7b9c9; font-size: 19px; line-height: 1.65; }
     .button { display: inline-flex; gap: 10px; align-items: center; margin-top: 22px; padding: 16px 22px; border-radius: 13px; background: #e9e8ff; color: #171425; font-weight: 750; text-decoration: none; }
     .button:hover { background: white; }
+    .button[aria-disabled="true"] { background: #343543; color: #b7b9c9; cursor: not-allowed; }
     .button:focus-visible, a:focus-visible { outline: 3px solid #9a92ff; outline-offset: 4px; }
     .hint { margin-top: 14px; color: #999cad; font-size: 13px; line-height: 1.6; }
     .visual { padding: 32px; border: 1px solid #ffffff1a; border-radius: 30px; background: linear-gradient(145deg, #24243a, #11131e 75%); box-shadow: 0 32px 90px #0007; text-align: center; }
@@ -43,7 +44,9 @@
         <div class="eyebrow">Ваш рабочий процесс, где бы вы ни были</div>
         <h1>Ваш Mac.<br>Под рукой.</h1>
         <p class="lead">Управляйте AI-агентами и проектами на Mac прямо с телефона. Следите за задачами, общайтесь и оставайтесь в процессе.</p>
-        <a class="button" href="https://github.com/George2216/forge-remote-downloads/releases/latest/download/ForgeRemote-mac.zip">Скачать для macOS <span aria-hidden="true">↓</span></a>
+        <a class="button" id="download" aria-disabled="true">Проверяем доступность…</a>
+        <p class="hint" id="download-status" role="status"></p>
+        <noscript><p class="hint">Для загрузки откройте <a href="https://github.com/George2216/forge-remote-downloads/releases">страницу релизов</a>.</p></noscript>
         <p class="hint">Последняя опубликованная версия · macOS 14 или новее · Apple Silicon<br>Распакуйте ZIP и переместите приложение в «Программы».</p>
       </section>
       <aside class="visual" aria-label="Forge Remote для Mac">
@@ -59,5 +62,35 @@
     </div>
     <footer>Forge Remote · <a href="https://github.com/George2216/forge-remote-downloads/releases/latest">Последний релиз</a></footer>
   </div>
+  <script>
+    const download = document.getElementById('download');
+    const status = document.getElementById('download-status');
+    async function checkRelease() {
+      try {
+        const response = await fetch('https://api.github.com/repos/George2216/forge-remote-downloads/releases/latest');
+        if (response.status === 404) {
+          download.textContent = 'Скоро для macOS';
+          status.textContent = 'Первая версия ещё готовится к публикации.';
+          return;
+        }
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+        const release = await response.json();
+        if (!release.assets?.some(asset => asset.name === 'ForgeRemote-mac.zip' && asset.state === 'uploaded')) {
+          download.textContent = 'Загрузка пока недоступна';
+          status.textContent = 'В последнем релизе пока нет ZIP для Mac.';
+          return;
+        }
+        download.href = 'https://github.com/George2216/forge-remote-downloads/releases/latest/download/ForgeRemote-mac.zip';
+        download.removeAttribute('aria-disabled');
+        download.textContent = 'Скачать для macOS ↓';
+        status.textContent = `Последний релиз: ${release.tag_name}`;
+      } catch (error) {
+        console.error('Cannot check the latest release:', error);
+        download.textContent = 'Не удалось проверить загрузку';
+        status.textContent = 'Попробуйте позже или откройте страницу релизов внизу.';
+      }
+    }
+    checkRelease();
+  </script>
 </body>
 </html>
